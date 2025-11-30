@@ -1,0 +1,212 @@
+/* ---------------------------------------------------- */
+/* 1. CORREÇÕES GLOBAIS E SEÇÃO DEPOIMENTOS (TESTIMONIALS) */
+/* ---------------------------------------------------- */
+
+body, html {
+    overflow-x: hidden; 
+    width: 100%; 
+    margin: 0;
+    padding: 0;
+}
+
+.section-testimonials-header {
+    text-align: center;
+    background-color: var(--cor-primeira-background); 
+    padding-top: 50px;
+    padding-bottom: 0;
+}
+
+.section-testimonials-header .section-title {
+    color: #454545;
+    font-size: 2.2rem;
+    font-weight: 600;
+    margin-bottom: 40px;
+}
+
+/* --- GRID DEPOIMENTOS (Com Margem POSITIVA) --- */
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    margin-bottom: 50px; 
+    position: relative; 
+    z-index: 2;
+}
+
+.testimonial-card {
+    background-color: #FFFFFF;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    padding: 30px;
+    text-align: left;
+    min-height: 180px;
+}
+
+.testimonial-card .quote {
+    font-style: italic;
+    font-size: 1.3rem;
+    color: #555555;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.reviewer-info {
+    display: flex;
+    align-items: center;
+}
+
+.reviewer-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 15px;
+}
+
+.reviewer-name {
+    font-weight: 600;
+    color: #333333;
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+.reviewer-desc {
+    color: #666666;
+    margin: 0;
+    font-size: 0.85rem;
+}
+
+/* ---------------------------------------------------- */
+/* 2. SEÇÃO PARCEIROS/WIDGET (Fundo Gradiente Linear) */
+/* ---------------------------------------------------- */
+
+.section-partners-footer {
+    text-align: center;
+    width: 100vw; 
+    margin-left: calc(50% - 50vw); 
+    background: linear-gradient(
+        to bottom,
+        #F4DCDC 0%,
+        #F4DCDC 50%,
+        #006600 50%,
+        #006600 100%
+    );
+    padding: 60px 20px 30px 20px;
+}
+
+.partners-cta {
+    font-size: 2.2rem;
+    font-weight: 500;
+    color: #454545;
+    margin: 0 auto 30px auto;
+    max-width: 1200px;
+    padding: 0 20px;
+}
+
+.partners-grid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+    width: 100%;
+    padding: 0 20px;
+}
+
+/* ---------------------------------------------------- */
+/* AJUSTES NO WIDGET (para corrigir sombra lateral e zoom) */
+/* ---------------------------------------------------- */
+
+#TA_selfserveprop563, 
+#COSMIDSSP,
+.TA_selfserveprop {
+    width: 100% !important; 
+    max-width: 460px; 
+    margin: 0 auto !important; 
+    box-sizing: border-box;
+}
+
+.tripadvisor-widget-display {
+    max-width: 460px; 
+    width: 100%; 
+    margin: 0 auto;
+    display: block;
+    box-sizing: border-box;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.tripadvisor-widget-display:hover {
+    transform: scale(1.01); 
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    z-index: 10; 
+}
+
+/* ---------------------------------------------------- */
+/* 3. MODO NOTURNO (DARK MODE) - GRADIENTE TRANSPARENT PARA ROSA */
+/* ---------------------------------------------------- */
+
+body[data-bs-theme="dark"] .section-partners-footer {
+    background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        transparent 50%,
+        #F4DCDC 50%,
+        #F4DCDC 100%
+    );
+}
+
+body[data-bs-theme="dark"] .partners-cta {
+    color: #F4DCDC;
+}
+
+body[data-bs-theme="dark"] .section-testimonials-header {
+    background-color: #000000; 
+    padding-bottom: 0;
+}
+
+body[data-bs-theme="dark"] .section-testimonials-header .section-title {
+    color: #FFFFFF;
+}
+
+body[data-bs-theme="dark"] .testimonial-card {
+    background-color: #121212; 
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(255, 255, 255, 0.1); 
+}
+
+/* ---------------------------------------------------- */
+/* 4. RESPONSIVIDADE (MOBILE / TABLET) */
+/* ---------------------------------------------------- */
+
+@media (max-width: 900px) {
+    .testimonials-grid {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 0 20px;
+    }
+
+    .partners-cta {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .testimonials-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 0 16px;
+    }
+
+    .section-testimonials-header .section-title {
+        font-size: 1.6rem;
+        margin-bottom: 24px;
+    }
+
+    .partners-cta {
+        font-size: 1.5rem;
+        padding: 0 16px;
+    }
+}
