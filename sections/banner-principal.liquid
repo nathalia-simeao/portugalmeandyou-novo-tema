@@ -1,0 +1,67 @@
+<section 
+    class="portugal-banner-1" 
+    id="banner-principal" 
+    style="background-image: url('{{ section.settings.background_image | img_url: '2048x' }}');"
+>
+    <div class="banner-1-overlay"></div> 
+    <div class="banner-1-content">
+        <h1 class="banner-1-title">{{ section.settings.title }}</h1>
+        
+        <p class="banner-1-subtitle"><strong>{{ section.settings.subtitle }}</strong></p>
+        
+        <a href="{{ section.settings.button_link }}" class="banner-1-button">{{ section.settings.button_text }}</a>
+    </div>
+</section>
+
+{% style %}
+  /* Aqui você pode adicionar estilos específicos, mas o CSS grande deve estar no ficheiro CSS */
+  #banner-principal {
+    /* Garante que o CSS de fundo é aplicado corretamente */
+    background-size: cover;
+    background-position: center;
+    min-height: 500px; /* Ajuste conforme necessário */
+  }
+{% endstyle %}
+
+
+{% schema %}
+{
+  "name": "Banner Principal (Hero)",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Imagem de Fundo"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título Principal",
+      "default": "Conecte-se com Portugal"
+    },
+    {
+      "type": "richtext",
+      "id": "subtitle",
+      "label": "Subtítulo",
+      "default": "<p>Experiências locais e personalizadas, longe das multidões</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Texto do Botão",
+      "default": "Encontre seu tour exclusivo"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Link do Botão"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Banner Principal",
+      "category": "Banners"
+    }
+  ]
+}
+{% endschema %}

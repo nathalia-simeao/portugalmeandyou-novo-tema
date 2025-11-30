@@ -1,0 +1,23 @@
+<section class="section-value-prop">
+    <p class="value-prop-text">{{ section.settings.text }}</p>
+</section>
+
+{% schema %}
+{
+  "name": "Proposta de Valor Curta",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Texto da Proposta de Valor",
+      "default": "Oferecemos experiências autênticas e personalizadas, onde a história e os sabores ganham vida. Sua viagem, nossa paixão."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Proposta de Valor",
+      "category": "Texto"
+    }
+  ]
+}
+{% endschema %}

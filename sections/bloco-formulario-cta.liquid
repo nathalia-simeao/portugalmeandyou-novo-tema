@@ -1,0 +1,84 @@
+<section class="section-cta-form" id="formulario-cta">
+    <div class="container-form-cta">
+        <div class="cta-text-block">
+            <h2 class="cta-title">{{ section.settings.title }}</h2>
+            <p class="cta-subtitle">{{ section.settings.subtitle }}</p>
+        </div>
+
+        <div class="cta-form-block">
+            {% form 'contact', class: 'contact-form-home' %}
+                
+                {% if form.posted_successfully? %}
+                    <p class="form-success">Sua mensagem foi enviada! Entraremos em contato em breve.</p>
+                {% elsif form.errors %}
+                    <p class="form-error">Erro ao enviar: {{ form.errors | default_errors }}</p>
+                {% endif %}
+
+                <div class="form-group">
+                    <input type="text" id="ContactFormName" name="contact[name]" placeholder="{{ section.settings.placeholder_name }}" required>
+                </div>
+                
+                <div class="form-group">
+                    <input type="email" id="ContactFormEmail" name="contact[email]" placeholder="{{ section.settings.placeholder_email }}" required>
+                </div>
+                
+                <div class="form-group">
+                    <textarea id="ContactFormMessage" name="contact[body]" placeholder="{{ section.settings.placeholder_message }}" required></textarea>
+                </div>
+                
+                <button type="submit" class="cta-submit-btn">{{ section.settings.button_text }}</button>
+                
+            {% endform %}
+        </div>
+    </div>
+</section>
+
+{% schema %}
+{
+  "name": "Formulário CTA Global",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título da Secção",
+      "default": "Planeje sua viagem dos sonhos"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtítulo da Secção",
+      "default": "Deixe-nos saber como podemos tornar sua experiência em Portugal inesquecível."
+    },
+    {
+      "type": "text",
+      "id": "placeholder_name",
+      "label": "Placeholder Nome",
+      "default": "Seu Nome Completo"
+    },
+    {
+      "type": "text",
+      "id": "placeholder_email",
+      "label": "Placeholder Email",
+      "default": "Seu Melhor Email"
+    },
+    {
+      "type": "text",
+      "id": "placeholder_message",
+      "label": "Placeholder Mensagem",
+      "default": "O que você gostaria de planejar?"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Texto do Botão",
+      "default": "Enviar Pedido de Cotação"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Formulário de Contato CTA",
+      "category": "Conteúdo"
+    }
+  ]
+}
+{% endschema %}

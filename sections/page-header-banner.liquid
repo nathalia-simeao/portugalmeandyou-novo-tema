@@ -1,0 +1,33 @@
+<section class="tour-page-header">
+    <div class="tour-page-container">
+        <h1 class="tour-page-title">{{ section.settings.title }}</h1>
+        
+        <p class="tour-page-subtitle">{{ section.settings.subtitle }}</p>
+    </div>
+</section>
+
+{% schema %}
+{
+  "name": "Banner de Conteúdo Simples",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título Principal",
+      "default": "Nossas Experiências Exclusivas"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtítulo/Descrição",
+      "default": "Passeios autênticos, onde a história e os sabores de Portugal ganham vida. Sua viagem, nossa paixão."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Cabeçalho de Página Simples",
+      "category": "Banners"
+    }
+  ]
+}
+{% endschema %}

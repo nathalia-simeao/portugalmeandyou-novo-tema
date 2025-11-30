@@ -1,0 +1,77 @@
+<section class="section-guides">
+    <div class="container-guia">
+        <h2 class="section-title">{{ section.settings.title }}</h2>
+
+        <div class="swiper guides-swiper">
+            <div class="swiper-wrapper">
+                
+                {% for block in section.blocks %}
+                    <div class="swiper-slide guide-card" {{ block.shopify_attributes }}>
+                        <div class="guide-image-container">
+                            {% if block.settings.guide_photo != blank %}
+                                <img 
+                                    src="{{ block.settings.guide_photo | img_url: 'medium' }}" 
+                                    alt="Foto do Guia {{ block.settings.guide_name }}" 
+                                    class="guide-avatar"
+                                >
+                            {% else %}
+                                <img src="{{ 'avatar-default.jpg' | asset_url }}" alt="Avatar Padrão" class="guide-avatar">
+                            {% endif %}
+                        </div>
+                        <div class="guide-text-content">
+                            <h3 class="guide-name">{{ block.settings.guide_name }}</h3>
+                            <p class="guide-description">{{ block.settings.guide_description }}</p>
+                        </div>
+                    </div>
+                {% endfor %}
+                </div>
+            <div class="swiper-pagination"></div>
+        </div>
+    </div>
+</section>
+
+{% schema %}
+{
+  "name": "Carrossel de Guias",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título da Secção",
+      "default": "Nossos guias"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "guide",
+      "name": "Guia Individual",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "guide_photo",
+          "label": "Foto do Guia"
+        },
+        {
+          "type": "text",
+          "id": "guide_name",
+          "label": "Nome do Guia",
+          "default": "Nome do Guia"
+        },
+        {
+          "type": "textarea",
+          "id": "guide_description",
+          "label": "Descrição",
+          "default": "Descrição da experiência e especialidade do guia."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "Nossos Guias",
+      "category": "Conteúdo"
+    }
+  ]
+}
+{% endschema %}

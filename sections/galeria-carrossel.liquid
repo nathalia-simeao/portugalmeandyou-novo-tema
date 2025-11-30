@@ -1,0 +1,65 @@
+<section class="tour-page-gallery-slider">
+    <div class="tour-page-container">
+        <h2 class="tour-page-gallery-title">{{ section.settings.title }}</h2>
+        
+        <swiper-container 
+            class="tour-photos-slider" 
+            pagination="true" 
+            pagination-dynamic-bullets="true" 
+            loop="true" 
+            autoplay-delay="3000" 
+            grab-cursor="true"
+        >
+            <div class="swiper-wrapper">
+                
+                {% for block in section.blocks %}
+                    <swiper-slide {{ block.shopify_attributes }}>
+                        {% if block.settings.image != blank %}
+                            <img 
+                                src="{{ block.settings.image | img_url: '1024x' }}" 
+                                alt="{{ block.settings.image.alt | default: 'Foto de um Passeio' }}" 
+                                class="gallery-slide-image"
+                            >
+                        {% else %}
+                            <div class="gallery-placeholder">Adicione uma imagem</div>
+                        {% endif %}
+                    </swiper-slide>
+                {% endfor %}
+                </div>
+        </swiper-container>
+    </div>
+</section>
+
+{% schema %}
+{
+  "name": "Galeria de Fotos (Carrossel)",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título da Secção",
+      "default": "Momentos Inesquecíveis nos Nossos Tours"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide de Imagem",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Imagem"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Galeria de Fotos Carrossel",
+      "category": "Imagens"
+    }
+  ],
+  "max_blocks": 25
+}
+{% endschema %}

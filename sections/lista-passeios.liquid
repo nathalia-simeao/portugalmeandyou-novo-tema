@@ -1,0 +1,91 @@
+<section class="section-tours">
+    <h2 class="section-title">{{ section.settings.title }}</h2>
+    <p class="section-description">{{ section.settings.description }}</p>
+
+    <div class="tours-grid">
+        {% assign collection_handle = section.settings.collection_to_show %}
+        {% assign tours_collection = collections[collection_handle] %}
+        
+        {% for product in tours_collection.products limit: section.settings.products_to_show %}
+            <div class="tour-card">
+                <div class="tour-image">
+                    <a href="{{ product.url }}">
+                        <img 
+                            src="{{ product.featured_image | img_url: '400x' }}" 
+                            alt="{{ product.featured_image.alt | default: product.title }}"
+                            loading="lazy"
+                        >
+                    </a>
+                </div>
+                <h3 class="tour-title">{{ product.title }}</h3>
+                
+                <p class="tour-price">{{ product.price | money }}</p>
+                
+                <a href="{{ product.url }}" class="tour-button">Saiba Mais</a>
+            </div>
+        {% else %}
+            <p>Nenhum passeio encontrado. Adicione produtos à coleção "{{ tours_collection.title }}".</p>
+        {% endfor %}
+        </div>
+
+    <a href="{{ section.settings.cta_link }}" class="main-cta-button">{{ section.settings.cta_text }}</a>
+</section>
+
+{% style %}
+  /* Você pode adicionar o CSS específico desta secção aqui se for pequeno,
+     ou mantê-lo no ficheiro `assets/sectionprodutos.css` */
+  .section-tours {
+    /* Exemplo: estilização geral da secção */
+  }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Lista de Passeios",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título da Secção",
+      "default": "Nossos passeios a pé"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Descrição",
+      "default": "Passeios a pé em pequenos grupos, pensados para conexões genuínas..."
+    },
+    {
+      "type": "collection",
+      "id": "collection_to_show",
+      "label": "Coleção de Passeios"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "label": "Número de Passeios a mostrar",
+      "default": 3
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "Texto do Botão CTA",
+      "default": "FALE AGORA COM UM CONSULTOR"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Link do Botão CTA"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lista de Passeios",
+      "category": "Produtos"
+    }
+  ]
+}
+{% endschema %}

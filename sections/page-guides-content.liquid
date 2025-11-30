@@ -1,0 +1,120 @@
+<section>
+    <div class="container-guides-page">
+        <div class="guides-full-grid">
+            
+            {% for block in section.blocks %}
+                <div class="guide-full-card {{ block.settings.css_class_name }}" {{ block.shopify_attributes }}>
+                    
+                    {% if block.settings.guide_photo != blank %}
+                        <img 
+                            src="{{ block.settings.guide_photo | img_url: '400x' }}" 
+                            alt="Foto do Guia {{ block.settings.guide_name }}" 
+                            class="guide-avatar"
+                        >
+                    {% endif %}
+                    
+                    <h3 class="guide-name">{{ block.settings.guide_name }}</h3>
+                    <p class="guide-specialization">{{ block.settings.guide_specialization }}</p>
+                    <p class="guide-description">{{ block.settings.guide_description }}</p>
+                    
+                    <div class="guide-social-section">
+                        <h5 class="guide-social-title">{{ block.settings.social_title }}</h5>
+                        <div class="social-links-guia">
+                            
+                            {% if block.settings.facebook_url != blank %}
+                                <a href="{{ block.settings.facebook_url }}" target="_blank">
+                                    <img src="{{ 'iconfacebookmc.png' | asset_url }}" alt="Facebook" class="social-icon-img" data-icon-light="{{ 'iconfacebookmc.png' | asset_url }}" data-icon-dark="{{ 'iconfacebookmn.png' | asset_url }}">
+                                </a>
+                            {% endif %}
+                            
+                            {% if block.settings.instagram_url != blank %}
+                                <a href="{{ block.settings.instagram_url }}" target="_blank">
+                                    <img src="{{ 'iconinstagrammc.png' | asset_url }}" alt="Instagram" class="social-icon-img" data-icon-light="{{ 'iconinstagrammc.png' | asset_url }}" data-icon-dark="{{ 'iconinstagrammn.png' | asset_url }}">
+                                </a>
+                            {% endif %}
+                            
+                        </div>
+                        
+                        <a href="{{ block.settings.whatsapp_url }}" class="btn btn-primary guide-whatsapp-btn" target="_blank">{{ block.settings.whatsapp_text }}</a>
+                    </div>
+                </div>
+            {% endfor %}
+            </div>
+    </div>
+</section>
+
+{% schema %}
+{
+  "name": "Lista Completa de Guias",
+  "blocks": [
+    {
+      "type": "guide",
+      "name": "Detalhes do Guia",
+      "settings": [
+        {
+          "type": "text",
+          "id": "css_class_name",
+          "label": "Classe CSS Específica (ex: guide-susana)"
+        },
+        {
+          "type": "image_picker",
+          "id": "guide_photo",
+          "label": "Foto do Guia"
+        },
+        {
+          "type": "text",
+          "id": "guide_name",
+          "label": "Nome"
+        },
+        {
+          "type": "text",
+          "id": "guide_specialization",
+          "label": "Especialização"
+        },
+        {
+          "type": "textarea",
+          "id": "guide_description",
+          "label": "Descrição Detalhada"
+        },
+        {
+          "type": "header",
+          "content": "Links Sociais"
+        },
+        {
+          "type": "text",
+          "id": "social_title",
+          "label": "Título Redes Sociais",
+          "default": "Siga nas redes sociais"
+        },
+        {
+          "type": "url",
+          "id": "facebook_url",
+          "label": "URL do Facebook"
+        },
+        {
+          "type": "url",
+          "id": "instagram_url",
+          "label": "URL do Instagram"
+        },
+        {
+          "type": "url",
+          "id": "whatsapp_url",
+          "label": "Link do WhatsApp (URL completo)"
+        },
+        {
+          "type": "text",
+          "id": "whatsapp_text",
+          "label": "Texto do Botão WhatsApp",
+          "default": "Contatar via WhatsApp"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lista Detalhada de Guias",
+      "category": "Listas"
+    }
+  ]
+}
+{% endschema %}

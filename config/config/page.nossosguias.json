@@ -1,0 +1,25 @@
+{
+  "name": "Nossos Guias Modular",
+  "sections": {
+    "page_header_guides": {
+      "type": "page-header-guides",
+      "settings": {
+        "title": "Nossos Guias Exclusivos",
+        "subtitle": "Cada guia é um especialista apaixonado, pronto para compartilhar o calor, a cultura e os detalhes que só os locais conhecem."
+      }
+    },
+    "page_content": {
+      "type": "page-guides-content",
+      "settings": {}
+    },
+    "guides_carousel": {
+      "type": "nossos-guias",
+      "settings": {}
+    }
+  },
+  "order": [
+    "page_header_guides",
+    "page_content",
+    "guides_carousel"
+  ]
+}

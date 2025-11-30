@@ -1,0 +1,98 @@
+<section class="tour-page-day-trips">
+    <div class="tour-page-container">
+        <h2 class="tour-page-category-title">{{ section.settings.category_title }}</h2>
+        
+        <div class="product-list-wrapper">
+            
+            {% for product in collection.products %}
+            
+                <div class="product-item-row">
+                    
+                    <div class="product-image-area">
+                        {% for image in product.images limit: 3 %}
+                            <img 
+                                src="{{ image | img_url: '400x' }}" 
+                                alt="{{ image.alt | default: product.title }}" 
+                                class="product-item-image" 
+                                loading="lazy"
+                            >
+                        {% endfor %}
+                    </div>
+                    
+                    <div class="product-details-area">
+                        <h3 class="product-item-name">{{ product.title }}</h3>
+                        
+                        {% comment %}
+                            --- PASSEIO 1: Excursão Gastronômica ---
+                        {% endcomment %}
+                        {% if product.title == 'Excursão gastronômica em grupo pequeno: Sabores e tradições de Lisboa' %}
+                            <div class="product-item-description">
+                                <p>Descubra a alma autêntica de Lisboa neste tour gastronômico guiado a pé pelos históricos bairros da Baixa e do Chiado...</p>
+                                <p>Desfrute de uma seleção cuidadosamente escolhida de clássicos portugueses, incluindo presunto de pata negra, queijo artesanal (queijo da Ilha) com geleia e chouriço flambado, além do icônico pastel de bacalhau...</p>
+                                <p><strong>Tour a pé pela Baixa e Chiado que o leva de petiscos tradicionais a Pastéis de Nata, acompanhado pelas histórias e pelo licor Ginjinha que aquecem a alma da cidade.</strong></p>
+                            </div>
+                        
+                        {% comment %}
+                            --- PASSEIO 2: Belém + Jerónimos ---
+                        {% endcomment %}
+                        {% elsif product.title == 'Passeio a Pé Pequeno Grupo Belém + Ingressos Mosteiro dos Jerónimos' %}
+                            <div class="product-item-description">
+                                <p>Embarque numa fascinante caminhada de 4 horas por Belém, mergulhando na grandiosidade da Era dos Descobrimentos de Portugal. A jornada começa no imponente Mosteiro dos Jerónimos (Patrimônio Mundial da UNESCO)...</p>
+                                <p>Recarregados, siga para o Padrão dos Descobrimentos, uma imponente homenagem aos navegadores portugueses, como Vasco da Gama e Infante D. Henrique, onde a narrativa do guia dará vida à época das caravelas...</p>
+                                <p><strong>Onde a arquitetura Manuelina do Mosteiro dos Jerónimos encontra o sabor secreto do Pastel de Nata, revivendo em 4 horas a grandiosa Era dos Descobrimentos que mudou o mapa do mundo.</strong></p>
+                            </div>
+                        
+                        {% comment %}
+                            --- PASSEIO 3: Histórias, Vistas e Degustações ---
+                        {% endcomment %}
+                        {% elsif product.title == 'Excursão a pé em grupo pequeno por Lisboa: Histórias, Vistas e Degustações' %}
+                            <div class="product-item-description">
+                                <p>Pronto para se apaixonar por Lisboa? Junte-se a nós em um passeio a pé de 4 horas que vai além dos guias turísticos. É uma caminhada conversacional através dos séculos e das colinas da cidade...</p>
+                                <div class="product-highlights">
+                                    <h4 class="highlights-title">Destaques da Experiência:</h4>
+                                    <ul class="highlights-list">
+                                        <li class="highlight-item"><strong>Explore bairros icônicos:</strong> Passeie pelas ruas da Baixa, Alfama e Chiado...</li>
+                                        <li class="highlight-item"><strong>Vistas inesquecíveis:</strong> Faremos paradas nos mirantes mais deslumbrantes de Lisboa...</li>
+                                        <li class="highlight-item"><strong>Tesouros escondidos e segredos locais:</strong> Descubra os tesouros escondidos e segredos locais de Lisboa...</li>
+                                        <li class="highlight-item"><strong>Cultura com um toque especial:</strong> Ouça histórias de exploradores, revoluções e do quotidiano de Lisboa...</li>
+                                    </ul>
+                                </div>
+                                <p>Este tour a pé começa e termina no Rossio. Você degustará a Ginjinha e doces tradicionais, visitará a Livraria Bertrand e explorará a Baixa, o Chiado e Alfama...</p>
+                            </div>
+                        
+                        {% else %}
+                            <div class="product-item-description">{{ product.description }}</div>
+                        {% endif %}
+                        
+                        <div class="product-shopify-button">
+                            <a href="{{ product.url }}" class="product-buy-btn">
+                                Comprar Agora - {{ product.price | money }}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            
+        </div>
+    </div>
+</section>
+
+{% schema %}
+{
+  "name": "Listagem de Passeios a Pé Detalhada",
+  "settings": [
+    {
+      "type": "text",
+      "id": "category_title",
+      "label": "Título da Categoria",
+      "default": "Passeios a Pé"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Listagem de Passeios a Pé",
+      "category": "Listas de Produtos"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="shortcut icon" href="{{ 'logopmy400px.png' | asset_url }}" type="image/png">
+    
+    {{ content_for_header }}
+    
+    <title>{{ page_title }}</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@500&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-aFq/bzH65dt+w6FI2ooMVUpc+21e0SRygnTpmBvdBgSdnuTN7QbdgL+OapgHtvPp" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    
+    {{ 'style.css' | asset_url | stylesheet_tag }}
+    {{ 'banner1.css' | asset_url | stylesheet_tag }}
+    
+    {{ 'cabecalho.css' | asset_url | stylesheet_tag }}
+    
+    {{ 'footer.css' | asset_url | stylesheet_tag }}
+    {{ 'sectionguides.css' | asset_url | stylesheet_tag }}
+    {{ 'sectionprodutos.css' | asset_url | stylesheet_tag }}
+    
+    {{ 'sectionprovasocial.css' | asset_url | stylesheet_tag }}
+    
+    {{ 'sectionverde.css' | asset_url | stylesheet_tag }}
+    {{ 'form.css' | asset_url | stylesheet_tag }}
+
+    <style>
+        /* Estilos para o botão de modo noturno */
+        .form-switch .form-check-input#modo-noturno {
+            background-color: #D3AF37;
+            border-color: #D3AF37;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='rgba(255,255,255,0.8)'/%3e%3c/svg%3e");
+        }
+
+        .form-switch .form-check-input#modo-noturno:checked {
+            background-color: #D3AF37;
+            border-color: #D3AF37;
+        }
+    </style>
+</head>
+
+<body data-bs-theme="light">
+    
+    {{ content_for_layout }}
+
+    <!-- Scripts JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha2/dist/js/bootstrap.bundle.min.js" integrity="sha384-qKXV1j0HvMUeCBQ+QVp7JcfGl760yU08IQ+GpUo5hlbpg51QRiuKeT56f5p_Fadw" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <!-- Se você tiver um arquivo JS customizado, adicione-o aqui -->
+    <!-- {{ 'custom.js' | asset_url | script_tag }} -->
+</body>
+</html>
